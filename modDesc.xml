@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="117" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+    <author>exekx</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Pipe Raycast Fix</en>
+        <de>Abtankrohr-Raycast-Fix</de>
+        <fr>Correction Raycast Buse</fr>
+    </title>
+    <description>
+        <en><![CDATA[Fixes unreliable combine, harvester, and auger wagon unloading into tall trailers or on uneven terrain in Farming Simulator 25.
+
+In base FS25, two things can break unloading:
+1. Low raycast origin: when an unloading spout hangs slightly below a tall trailer's rim, the ray starts underneath the fill trigger (exactFillRootNode) and misses it.
+2. Tilted raycast direction: on slopes or uneven fields, a local-space ray shoots off at an angle instead of straight down and loses detection.
+
+What this mod does:
+- Raises pipe discharge raycast start offset (yOffset) to at least 1.5 m above the spout
+- Extends maxDistance by the exact same offset delta so downward unloading reach is never reduced
+- Enforces straight vertical world -Y raycast direction (useWorldNegYDirection = true) for reliable detection on slopes and uneven ground
+- Supports both primary (dischargeNodeIndex) and multi-node mapped pipes (dischargeNodeMapping)
+
+Examples of where it helps:
+- Auger wagons unloading into tall semi-trailers and high-sided grain trucks
+- Smaller or older combines filling tall modern trailers
+- Slopes, hills, field edges, and unloading on the go over bumpy terrain
+- Vanilla, DLC, and modded vehicles without editing a single XML file
+
+Zero configuration, zero FPS overhead (runs once per vehicle on post-load), safe to add or remove mid-save, and full multiplayer support.
+
+GitHub: https://github.com/exekx/FS25_PipeRaycastFix]]></en>
+        <de><![CDATA[Behebt unzuverlässiges Abtanken von Mähdreschern, Erntemaschinen und Überladewagen in hohe Anhänger oder auf unebenem Gelände in Farming Simulator 25.
+
+Im Basisspiel können zwei Ursachen das Abtanken verhindern:
+1. Zu niedriger Raycast-Startpunkt: Hängt die Tülle leicht unterhalb der Bordwand eines hohen Anhängers, startet der Strahl unterhalb des Befülltriggers (exactFillRootNode) und verfehlt ihn.
+2. Geneigte Raycast-Richtung: An Hängen oder auf unebenem Boden zeigt ein lokaler Strahl schräg zur Seite statt senkrecht nach unten und verliert den Anhänger.
+
+Funktionen:
+- Hebt den Startpunkt des Rohr-Raycasts (yOffset) auf mindestens 1,5 m über der Tülle an
+- Erhöht maxDistance um genau denselben Differenzwert, damit die effektive Reichweite nach unten erhalten bleibt
+- Erzwingt eine streng vertikale Welt-Richtung -Y (useWorldNegYDirection = true) für zuverlässige Erkennung an Hängen und auf Unebenheiten
+- Unterstützt sowohl primäre (dischargeNodeIndex) als auch mehrfach zugeordnete Rohre (dischargeNodeMapping)
+
+Typische Einsatzbeispiele:
+- Überladewagen beim Abtanken in hohe Sattelauflieger und Getreide-LKW
+- Kleinere oder ältere Mähdrescher beim Befüllen hoher moderner Anhänger
+- Hanglagen, Hügel, Feldränder und Abtanken während der Fahrt über unebenes Gelände
+- Standard-, DLC- und Mod-Fahrzeuge ganz ohne manuelle XML-Bearbeitung
+
+Keine Konfiguration, keine Laufzeitlast (einmalig beim Laden des Fahrzeugs aktiv), jederzeit zum Spielstand hinzufüg- oder entfernbar und voller Multiplayer-Support.
+
+GitHub: https://github.com/exekx/FS25_PipeRaycastFix]]></de>
+        <fr><![CDATA[Corrige le déchargement instable des moissonneuses-batteuses, ensileuses et transbordeurs dans les remorques hautes ou sur terrain irrégulier dans Farming Simulator 25.
+
+Dans FS25 de base, deux problèmes peuvent bloquer le déchargement :
+1. Point de départ du raycast trop bas : lorsque la goulotte descend légèrement sous les ridelles d'une remorque haute, le rayon part sous le déclencheur de remplissage (exactFillRootNode) et ne le détecte pas.
+2. Direction inclinée du raycast : en pente ou sur sol irrégulier, un rayon en repère local part en biais au lieu de pointer verticalement vers le bas et perd la détection.
+
+Fonctionnalités :
+- Relève le point de départ du raycast de buse (yOffset) à au moins 1,5 m au-dessus de la goulotte
+- Augmente maxDistance exactement de la même valeur afin de préserver toute la portée effective vers le bas
+- Force une direction verticale mondiale -Y (useWorldNegYDirection = true) pour une détection fiable en pente et sur terrain accidenté
+- Prend en charge la buse principale (dischargeNodeIndex) ainsi que les buses multiples (dischargeNodeMapping)
+
+Exemples d'utilisation :
+- Transbordeurs déchargeant dans des semi-remorques ou camions céréaliers à hauts bords
+- Moissonneuses plus compactes ou anciennes remplissant des remorques modernes hautes
+- Pentes, collines, bordures de champs et déchargement en mouvement sur terrain bosselé
+- Véhicules d'origine, DLC et mods sans modifier aucun fichier XML
+
+Aucune configuration, aucun impact sur les FPS (exécuté une seule fois au chargement du véhicule), ajout ou retrait sans risque en cours de partie et compatibilité multijoueur complète.
+
+GitHub: https://github.com/exekx/FS25_PipeRaycastFix]]></fr>
+    </description>
+    <iconFilename>icon_FS25_PipeRaycastFix.png</iconFilename>
+    <multiplayer supported="true" />
+    <extraSourceFiles>
+        <sourceFile filename="src/PipeRaycastFix.lua" />
+    </extraSourceFiles>
+</modDesc>

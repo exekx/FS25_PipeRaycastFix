@@ -1,0 +1,21 @@
+# FS25 log files
+log/
+*.log
+Info/
+*.Info
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE & Temp artifacts
+.vscode/
+.idea/
+*.tmp
+*.bak
+*~
+*.psd
+*.blend
+
+# Build archives
+*.zip
